@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Tecnologia</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .quiz-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .pergunta {
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+
+        .alternativa {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .alternativa input {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #resultado {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            color: #2c3e50;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #e8f4f8;
+            border: 1px dashed #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Quiz de Tecnologia</h1>
+
+        <div class="pergunta">
+            <p>1. O que significa a sigla HTML?</p>
+            <label class="alternativa"><input type="radio" name="p1" id="p1-correta"> HyperText Markup Language</label>
+            <label class="alternativa"><input type="radio" name="p1"> HighText Machine Language</label>
+            <label class="alternativa"><input type="radio" name="p1"> Hyperlink and Text Management Language</label>
+        </div>
+
+        <div class="pergunta">
+            <p>2. Qual propriedade CSS é utilizada para alterar a cor de fundo de um elemento?</p>
+            <label class="alternativa"><input type="radio" name="p2"> color</label>
+            <label class="alternativa"><input type="radio" name="p2" id="p2-correta"> background-color</label>
+            <label class="alternativa"><input type="radio" name="p2"> font-size</label>
+        </div>
+
+        <div class="pergunta">
+            <p>3. Qual método JavaScript é usado para selecionar um elemento pelo seu ID?</p>
+            <label class="alternativa"><input type="radio" name="p3" id="p3-correta"> getElementById()</label>
+            <label class="alternativa"><input type="radio" name="p3"> querySelectorAll()</label>
+            <label class="alternativa"><input type="radio" name="p3"> innerText()</label>
+        </div>
+
+        <div class="pergunta">
+            <p>4. Qual tag HTML é usada para vincular um arquivo JavaScript externo?</p>
+            <label class="alternativa"><input type="radio" name="p4"> &lt;style&gt;</label>
+            <label class="alternativa"><input type="radio" name="p4"> &lt;link&gt;</label>
+            <label class="alternativa"><input type="radio" name="p4" id="p4-correta"> &lt;script&gt;</label>
+        </div>
+
+        <div class="pergunta">
+            <p>5. No JavaScript, qual palavra-chave declara uma variável que PODE ter seu valor alterado?</p>
+            <label class="alternativa"><input type="radio" name="p5"> const</label>
+            <label class="alternativa"><input type="radio" name="p5" id="p5-correta"> let</label>
+            <label class="alternativa"><input type="radio" name="p5"> static</label>
+        </div>
+
+        <button onclick="responderQuiz()">Responder</button>
+
+        <div id="resultado">Selecione as opções e clique em Responder para ver o resultado.</div>
+    </div>
+
+    <script>
+        function responderQuiz() {
+            // Validação técnica rápida para garantir que o usuário escolheu opções
+            let q1 = document.querySelector('input[name="p1"]:checked');
+            let q2 = document.querySelector('input[name="p2"]:checked');
+            let q3 = document.querySelector('input[name="p3"]:checked');
+            let q4 = document.querySelector('input[name="p4"]:checked');
+            let q5 = document.querySelector('input[name="p5"]:checked');
+
+            if (!q1 || !q2 || !q3 || !q4 || !q5) {
+                alert("Atenção: Por favor, responda a todas as 5 perguntas antes de clicar em Responder!");
+                return; // Para a execução aqui se faltar resposta
+            }
+
+            // Se chegou aqui, calcula os pontos
+            let acertos = 0;
+
+            if (document.getElementById('p1-correta').checked) acertos++;
+            if (document.getElementById('p2-correta').checked) acertos++;
+            if (document.getElementById('p3-correta').checked) acertos++;
+            if (document.getElementById('p4-correta').checked) acertos++;
+            if (document.getElementById('p5-correta').checked) acertos++;
+
+            let feedback = "";
+            if (acertos === 5) {
+                feedback = "Excelente!";
+            } else if (acertos === 3 || acertos === 4) {
+                feedback = "Muito bom!";
+            } else {
+                feedback = "Continue praticando!";
+            }
+
+            // Alerta visual para confirmar o clique
+            alert("Quiz processado com sucesso!");
+
+            // Atualiza a div de resultado
+            document.getElementById('resultado').innerText = "Você acertou " + acertos + " perguntas! " + feedback;
+        }
+    </script>
+
+</body>
+</html>
